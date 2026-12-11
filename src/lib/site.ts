@@ -10,4 +10,4 @@ export const APP_STORE_URL =
 
 // Donations are handled entirely by Buy Me a Coffee; the site stores no
 // payment or donor data. Update this if the page username changes.
-export const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/sundeefundee";
+export const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/dustinober";
