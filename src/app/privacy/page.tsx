@@ -104,9 +104,12 @@ export default function PrivacyPage() {
                 Donations
               </h3>
               <p className="mt-2 leading-relaxed text-muted">
-                If you make a donation, Stripe processes the payment. We may
-                receive donation metadata such as amount, currency, payment
-                status, checkout identifiers, and email address when available.
+                Donations are made on Buy Me a Coffee, which processes the
+                payment and handles receipts under its own privacy policy. This
+                website does not collect or store payment details or donor
+                records. Buy Me a Coffee may share a supporter&apos;s name,
+                message, or email address with us depending on the choices made
+                there.
               </p>
 
               <h3 className="mt-6 font-display text-lg font-semibold text-navy">
@@ -162,7 +165,7 @@ export default function PrivacyPage() {
               <ul className="mt-4 space-y-2 text-muted">
                 {[
                   "Operate the public website, blog, and linked product pages",
-                  "Process donations and related payment records",
+                  "Acknowledge supporters who donate through Buy Me a Coffee",
                   "Respond to support, legal, or account-deletion requests",
                   "Provide and maintain the Sundee Fundee and Sundee Ruck Tracker app features",
                   "Support paid App Store utility apps when users ask for help",
@@ -199,8 +202,8 @@ export default function PrivacyPage() {
                 5. Third-Party Services
               </h2>
               <p className="mt-4 leading-relaxed text-muted">
-                This site uses third-party services including Stripe for
-                donations, the Apple App Store, and, at times, affiliate
+                This site uses third-party services including Buy Me a Coffee
+                for donations, the Apple App Store, and, at times, affiliate
                 retailers. Those services operate under their own terms and
                 privacy policies.
               </p>
