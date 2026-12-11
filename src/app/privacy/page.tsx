@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     <>
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-12">
           <div className="mx-auto max-w-3xl">
             <p className="text-sm font-medium uppercase tracking-[0.3em] text-orange">
@@ -31,7 +31,9 @@ export default function PrivacyPage() {
             <h1 className="font-display mt-4 text-4xl font-bold text-navy sm:text-5xl">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-muted">Effective date: May 22, 2026</p>
+            <p className="mt-4 text-muted">
+              Effective date: May 22, 2026 · Last updated: December 11, 2026
+            </p>
             <p className="mt-6 text-lg text-muted">
               This policy explains how we handle information on the{" "}
               <strong className="text-navy">Sundee Fundee</strong> website,
@@ -201,6 +203,14 @@ export default function PrivacyPage() {
                 donations, the Apple App Store, and, at times, affiliate
                 retailers. Those services operate under their own terms and
                 privacy policies.
+              </p>
+              <p className="mt-4 leading-relaxed text-muted">
+                We use Vercel Web Analytics to understand which pages are
+                visited and which links, such as App Store buttons, are
+                clicked. It does not use cookies, and it reports aggregated
+                page views, referrers, and general device, browser, and
+                country information rather than identifying individual
+                visitors.
               </p>
               <p className="mt-4 leading-relaxed text-muted">
                 If you click an affiliate link, the destination site may use its

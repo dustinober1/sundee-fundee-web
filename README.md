@@ -38,12 +38,12 @@ before scoring. Validate SEO changes with `npm run test:metadata` and
 
 ```bash
 npm run dev        # local development
-npm run lint       # eslint (may include pre-existing Next.js <img> warnings)
+npm run lint       # eslint
 npm run typecheck  # tsc --noEmit
 npm run build      # Next production build
+npm test           # vitest unit tests
+npm run test:metadata # SEO metadata length and uniqueness checks
 npm run test:seo   # sitemap, schema, robots, and SEO route checks
-npm run preview    # OpenNext Cloudflare preview
-npm run deploy     # OpenNext Cloudflare deploy
 ```
 
 ## Project shape
@@ -79,5 +79,13 @@ App Store links and shared site metadata live in `src/lib/site.ts`.
 
 ## Deployment
 
-The repo still deploys through the existing Cloudflare/OpenNext path so hosting
-does not need to change.
+The site is hosted on Vercel. DNS for
+`sundeefundee.com` is managed in Cloudflare and points at Vercel.
+
+Production environment variables (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and optionally
+`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) are set in the Vercel project settings.
+The Stripe webhook endpoint is `https://sundeefundee.com/api/stripe/webhook`.
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, both SEO
+checks, and a production build on every pull request.

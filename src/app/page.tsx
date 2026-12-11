@@ -123,7 +123,7 @@ export default function Landing() {
       />
       <SiteHeader showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="relative max-w-2xl">

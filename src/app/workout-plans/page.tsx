@@ -87,7 +87,7 @@ export default function WorkoutPlansPage() {
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-16">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
             <div>

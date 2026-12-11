@@ -108,7 +108,7 @@ export default async function TrainingToolPage({ params }: { params: Params }) {
         ]}
       />
       <SiteHeader showHomeLink showDownloadButtons />
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-16 pb-14">
           <div className="mx-auto max-w-5xl">
             <Link

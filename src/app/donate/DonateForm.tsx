@@ -49,8 +49,14 @@ export function DonateForm() {
 
   return (
     <div className="mt-10 rounded-2xl border border-border bg-cream p-6 shadow-sm">
-      <div className="flex rounded-lg border border-border p-1">
+      <div
+        role="group"
+        aria-label="Donation frequency"
+        className="flex rounded-lg border border-border p-1"
+      >
         <button
+          type="button"
+          aria-pressed={mode === "payment"}
           onClick={() => handleModeChange("payment")}
           className={`flex-1 rounded-md py-2 text-sm font-medium transition-colors ${
             mode === "payment" ? "bg-navy text-cream" : "text-muted hover:text-navy"
@@ -59,6 +65,8 @@ export function DonateForm() {
           One-time
         </button>
         <button
+          type="button"
+          aria-pressed={mode === "subscription"}
           onClick={() => handleModeChange("subscription")}
           className={`flex-1 rounded-md py-2 text-sm font-medium transition-colors ${
             mode === "subscription"
@@ -70,10 +78,16 @@ export function DonateForm() {
         </button>
       </div>
 
-      <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
+      <div
+        role="group"
+        aria-label="Donation amount"
+        className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4"
+      >
         {amounts.map((a) => (
           <button
             key={a}
+            type="button"
+            aria-pressed={selected === a && !custom}
             onClick={() => {
               setSelected(a);
               setCustom("");
@@ -91,11 +105,18 @@ export function DonateForm() {
       </div>
 
       <div className="relative mt-3">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted">
+        <label htmlFor="donation-custom-amount" className="sr-only">
+          Custom amount in US dollars
+        </label>
+        <span
+          aria-hidden="true"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted">
           $
         </span>
         <input
+          id="donation-custom-amount"
           type="number"
+          inputMode="decimal"
           min="1"
           max="999"
           placeholder="Custom amount"
@@ -108,9 +129,14 @@ export function DonateForm() {
         />
       </div>
 
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-red-600">
+          {error}
+        </p>
+      )}
 
       <button
+        type="button"
         onClick={handleDonate}
         disabled={loading}
         className="mt-5 w-full rounded-lg bg-orange py-3.5 text-sm font-semibold text-cream transition-opacity hover:opacity-90 disabled:opacity-50"

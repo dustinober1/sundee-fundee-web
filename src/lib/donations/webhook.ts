@@ -75,10 +75,15 @@ export async function persistStripeDonationEvent(event: Stripe.Event) {
     }
   }
 
-  const { error: eventError } = await supabase.from("stripe_events").insert({
-    id: event.id,
-    type: event.type,
-  });
+  // Stripe can deliver the same event concurrently. The donation upsert above
+  // is idempotent, so ignore a duplicate event row instead of failing with a
+  // unique-key error (which would make Stripe retry).
+  const { error: eventError } = await supabase
+    .from("stripe_events")
+    .upsert(
+      { id: event.id, type: event.type },
+      { onConflict: "id", ignoreDuplicates: true },
+    );
 
   if (eventError) throw eventError;
 
