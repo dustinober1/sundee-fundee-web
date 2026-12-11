@@ -1,6 +1,7 @@
 export default function Loading() {
   return (
     <main
+      id="main-content"
       className="flex flex-1 items-center justify-center px-6 py-20"
       aria-busy="true"
       aria-live="polite"

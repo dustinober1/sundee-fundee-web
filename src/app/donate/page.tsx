@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DonateForm } from "@/app/donate/DonateForm";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -8,11 +7,16 @@ import {
   buildBreadcrumbJsonLd,
   buildWebPageJsonLd,
 } from "@/lib/seo";
-import { SITE_OG_IMAGE_PATH, SITE_TITLE, SITE_URL } from "@/lib/site";
+import {
+  BUY_ME_A_COFFEE_URL,
+  SITE_OG_IMAGE_PATH,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 const donateTitle = "Support Sundee Fundee";
 const donateDescription =
-  "Help keep Sundee Fundee free, ad-free, and subscription-free with a one-time or monthly donation.";
+  "Help keep Sundee Fundee free, ad-free, and subscription-free with a one-time or monthly contribution on Buy Me a Coffee.";
 
 export const metadata: Metadata = {
   title: donateTitle,
@@ -60,7 +64,7 @@ export default function DonatePage() {
             "@context": "https://schema.org",
             "@type": "DonateAction",
             name: donateTitle,
-            target: url,
+            target: BUY_ME_A_COFFEE_URL,
             recipient: {
               "@type": "Organization",
               name: SITE_TITLE,
@@ -71,7 +75,7 @@ export default function DonatePage() {
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-24">
           <div className="mx-auto max-w-lg">
             <p className="text-sm font-medium uppercase tracking-[0.3em] text-orange">
@@ -86,7 +90,22 @@ export default function DonatePage() {
               the app free for everyone.
             </p>
 
-            <DonateForm />
+            <div className="mt-10 rounded-2xl border border-border bg-surface p-6 shadow-sm">
+              <a
+                href={BUY_ME_A_COFFEE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center rounded-lg bg-orange py-3.5 text-sm font-semibold text-cream transition-opacity hover:opacity-90"
+              >
+                Buy us a coffee
+                <span className="sr-only"> (opens Buy Me a Coffee in a new tab)</span>
+              </a>
+              <p className="mt-4 text-center text-xs leading-5 text-muted">
+                One-time or monthly support through Buy Me a Coffee, which
+                handles the payment and sends your receipt. Support never
+                unlocks or restricts app features.
+              </p>
+            </div>
           </div>
         </section>
       </main>

@@ -1,10 +1,10 @@
 # Sundee Fundee Web
 
-Public marketing, blog, donations, and printable workout-plan downloads for
+Public marketing, blog, and printable workout-plan downloads for
 `sundeefundee.com`.
 
 The native iOS app is the live app product. The website exists for marketing,
-SEO content, donation checkout, roadmap/legal pages, and PDF workout plans.
+SEO content, a donation link, roadmap/legal pages, and PDF workout plans.
 
 ## Quick start
 
@@ -15,10 +15,8 @@ npm run dev
 
 Local dev runs at `http://localhost:3000`.
 
-Stripe checkout requires `STRIPE_SECRET_KEY` in your environment. Stripe webhook
-persistence can optionally use Supabase with `NEXT_PUBLIC_SUPABASE_URL` and
-server-only `SUPABASE_SERVICE_ROLE_KEY`. Start from `.env.example` for local
-setup.
+Donations go to Buy Me a Coffee (`BUY_ME_A_COFFEE_URL` in `src/lib/site.ts`).
+The site has no database, payment code, or server-side secrets.
 
 Google Search Console verification can be added with
 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`; the root layout will emit the matching
@@ -38,12 +36,12 @@ before scoring. Validate SEO changes with `npm run test:metadata` and
 
 ```bash
 npm run dev        # local development
-npm run lint       # eslint (may include pre-existing Next.js <img> warnings)
+npm run lint       # eslint
 npm run typecheck  # tsc --noEmit
 npm run build      # Next production build
+npm test           # vitest unit tests
+npm run test:metadata # SEO metadata length and uniqueness checks
 npm run test:seo   # sitemap, schema, robots, and SEO route checks
-npm run preview    # OpenNext Cloudflare preview
-npm run deploy     # OpenNext Cloudflare deploy
 ```
 
 ## Project shape
@@ -61,11 +59,8 @@ src/
     SiteHeader.tsx
     SiteFooter.tsx
   lib/
-    donations/             # Stripe checkout/webhook helpers
     workout-plans.ts       # printable PDF plan catalog
-    site.ts                # public site constants and App Store URLs
-supabase/
-  migrations/              # optional donation webhook persistence tables
+    site.ts                # public site constants, App Store and donation URLs
 public/
   Logo.jpeg
   workout-plans/           # PDF plans and cover images
@@ -79,5 +74,11 @@ App Store links and shared site metadata live in `src/lib/site.ts`.
 
 ## Deployment
 
-The repo still deploys through the existing Cloudflare/OpenNext path so hosting
-does not need to change.
+The site is hosted on Vercel. DNS for
+`sundeefundee.com` is managed in Cloudflare and points at Vercel.
+
+The only environment variable is the optional
+`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, set in the Vercel project settings.
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, both SEO
+checks, and a production build on every pull request.

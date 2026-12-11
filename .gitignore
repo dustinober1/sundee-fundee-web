@@ -12,15 +12,20 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+
+# local scratch and source media (web copies live in public/)
+/.tmp/
+/videos/
 
 # next.js
 /.next/
 /out/
 
-# cloudflare / opennext
+# legacy cloudflare / opennext build output
 /.open-next/
 /.wrangler/
-cloudflare-env.d.ts
 
 # production
 /build

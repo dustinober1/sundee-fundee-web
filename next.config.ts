@@ -5,6 +5,24 @@ const staticAssetCacheHeader = {
   value: "public, max-age=86400, stale-while-revalidate=604800",
 };
 
+// Site-wide security headers. The CSP is limited to directives that cannot
+// break Next.js inline scripts or Vercel Analytics: it blocks framing,
+// plugins, <base> hijacking, and cross-site form posts.
+const securityHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value:
+      "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
+  },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
@@ -12,6 +30,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
       {
         source: "/app-screenshots/:path*",
         headers: [staticAssetCacheHeader],
@@ -33,7 +55,7 @@ const nextConfig: NextConfig = {
         headers: [staticAssetCacheHeader],
       },
       {
-        source: "/og-image.svg",
+        source: "/og-image.:ext(svg|png)",
         headers: [staticAssetCacheHeader],
       },
     ];

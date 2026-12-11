@@ -83,7 +83,7 @@ export default async function AuthorPage({ params }: { params: Params }) {
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-16 pb-12">
           <div className="mx-auto max-w-4xl">
             <Link

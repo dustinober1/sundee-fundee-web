@@ -14,7 +14,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <main className="flex flex-1 items-center justify-center px-6 py-20">
+    <main id="main-content" className="flex flex-1 items-center justify-center px-6 py-20">
       <div className="max-w-md text-center">
         <p className="font-display text-recovery-risk uppercase tracking-[0.4em] text-xs">
           Something broke

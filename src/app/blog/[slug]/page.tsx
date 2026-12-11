@@ -147,7 +147,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <article className="px-6 pt-16 pb-20">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-12 lg:grid-cols-[1fr_360px]">

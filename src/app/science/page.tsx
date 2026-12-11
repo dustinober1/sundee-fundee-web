@@ -136,7 +136,7 @@ export default function SciencePage() {
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-12">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">

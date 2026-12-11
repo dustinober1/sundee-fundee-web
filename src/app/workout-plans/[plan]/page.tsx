@@ -110,7 +110,7 @@ export default async function WorkoutPlanDetailPage({
       />
       <SiteHeader showHomeLink showDownloadButtons />
 
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <section className="px-6 pt-20 pb-16">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div className="rounded-[2rem] border border-border bg-surface p-4">
