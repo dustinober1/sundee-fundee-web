@@ -273,6 +273,9 @@ const postEnhancementsBySlug: Record<string, BlogPostEnhancement> = {
   "free-weights-vs-machines-strength-training": {
     articleIntent: "compare-options",
   },
+  "do-knee-sleeves-help-squats": {
+    articleIntent: "compare-options",
+  },
   "four-day-upper-lower-strength-plan-women": {
     articleIntent: "protocol",
   },
