@@ -128,7 +128,6 @@ const SEO_PAGE_TO_TOPIC: Record<string, BlogTopicSlug> = {
   "fitbod-alternative-for-women": "programming-basics",
   "hevy-alternative-for-strength-training": "programming-basics",
   "readiness-score-strength-training": "recovery-readiness",
-  "cycle-based-strength-training": "women-who-lift",
   "injury-friendly-workout-planner": "training-around-pain",
   "strength-training-pr-tracker": "programming-basics",
   "deload-week-planner": "recovery-readiness",

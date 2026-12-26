@@ -32,11 +32,6 @@ export function buildWebsiteJsonLd() {
     "@type": "WebSite",
     name: SITE_TITLE,
     url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/blog?query={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

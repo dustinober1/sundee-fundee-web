@@ -954,68 +954,6 @@ export const seoPages: SeoPage[] = [
     priority: 0.78,
   },
   {
-    slug: "cycle-based-strength-training",
-    kind: "feature",
-    eyebrow: "Cycle-Based Strength Training",
-    title: "Cycle-based strength training without rigid rules",
-    description:
-      "Learn how cycle context can support strength programming while keeping readiness and lived experience in the decision.",
-    intro:
-      "Cycle-based strength training works best as context, not a command. The goal is to notice patterns and make better choices while still respecting how you feel on the day.",
-    sections: sections(
-      "cycle-based strength training",
-      "Some athletes notice changes in energy, symptoms, or perceived effort across the menstrual cycle. Others see less predictable patterns. A useful app should support both experiences.",
-      "Sundee Fundee keeps cycle tracking optional and combines it with readiness. That means cycle context can inform programming without overriding sleep, soreness, pain, or your own check-in.",
-      "Look for flexible phase notes, conservative recommendations, and clear privacy expectations. Avoid any tool that treats cycle phase as a fixed performance guarantee.",
-      "Use this page if you want cycle-aware training that stays practical and individualized.",
-    ),
-    faqs: faq("cycle-based strength training"),
-    comparisonRows: comparisonRows(
-      [
-        "How phase information is used",
-        "Uses cycle phase as one planning clue that can support but not dominate the workout decision.",
-        "Often treats phase labels as a rulebook that predicts performance too rigidly.",
-      ],
-      [
-        "Relationship to daily readiness",
-        "Keeps symptoms, sleep, stress, and soreness in the same conversation as phase context.",
-        "Can separate cycle tracking from the broader recovery picture and miss what the athlete feels today.",
-      ],
-      [
-        "Programming flexibility",
-        "Allows normal progression when the athlete feels good and conservative changes when symptoms or recovery say otherwise.",
-        "May pre-write the whole month around phases even when lived experience does not match the template.",
-      ],
-    ),
-    workflowSteps: workflowSteps(
-      [
-        "Look for your own repeating patterns",
-        "Use cycle tracking to notice whether certain phases or symptoms reliably affect training, not to assume a universal rule applies.",
-      ],
-      [
-        "Cross-check with daily recovery",
-        "Compare phase context to sleep, soreness, and motivation so you can tell whether the day really needs a change.",
-      ],
-      [
-        "Adjust only what the day requires",
-        "Change volume, movement selection, or expectations when symptoms matter, and keep the plan intact when they do not.",
-      ],
-    ),
-    proofBlocks: proofBlocks(
-      [
-        "The page already rejects rigid rules",
-        "Its base copy explicitly says cycle context should support strength programming without overruling lived experience, which makes the richer gate semantically appropriate.",
-      ],
-      [
-        "The surrounding women-focused pages match the same stance",
-        "Internal links across the cycle-aware cluster consistently favor conservative, individualized use over deterministic phase promises.",
-      ],
-    ),
-    relatedTools: [cycleToolLink],
-    related: womenRelated,
-    priority: 0.78,
-  },
-  {
     slug: "injury-friendly-workout-planner",
     kind: "feature",
     eyebrow: "Injury-Friendly Workout Planner",
@@ -1545,10 +1483,10 @@ export const seoPages: SeoPage[] = [
       "Cycle-aware training is most useful when it helps you notice patterns and make practical decisions. It should not reduce training to a rigid phase chart.",
     sections: sections(
       "a cycle-aware training hub",
-      "This hub collects resources for athletes who want menstrual cycle context to support strength training while keeping readiness and individual experience central.",
-      "Sundee Fundee keeps cycle tracking optional and combines it with other readiness inputs. That makes cycle context a layer, not the whole plan.",
-      "Start with cycle-based strength training for the general approach, training during your period for day-of decisions, or women’s strength resources for the broader plan.",
-      "Use this hub if you want practical cycle-aware training with conservative claims and flexible expectations.",
+      "Some athletes notice repeatable changes in energy, symptoms, or perceived effort across the menstrual cycle, while others see less predictable patterns. Cycle-aware training supports both by keeping readiness and lived experience central.",
+      "Sundee Fundee keeps cycle tracking optional and combines it with sleep, soreness, pain, and your own check-in. That makes cycle context a useful layer, not a rigid rulebook.",
+      "Start with cycle-phase strength programming for the general approach, training during your period for day-of decisions, or women’s strength resources for the broader plan.",
+      "Use this hub if you want practical, individualized cycle-aware training with conservative claims and clear privacy expectations.",
     ),
     faqs: faq("cycle-aware training"),
     comparisonRows: comparisonRows(
@@ -1584,17 +1522,17 @@ export const seoPages: SeoPage[] = [
     ),
     proofBlocks: proofBlocks(
       [
-        "Rigid cycle claims are explicitly rejected",
-        "This hub already warns against turning cycle-aware training into a phase chart, which gives the richer comparison section a credible backbone.",
+        "No rigid phase mandates",
+        "Cycle context supports your strength plan without overriding how you actually feel, sleep, and perform on the day.",
       ],
       [
-        "Practical day-of use stays central",
-        "The internal links from this hub lead to day-of period training and women-who-lift planning resources, reinforcing that the job is better decisions, not theory alone.",
+        "Built for day-of gym decisions",
+        "Pairs symptom tracking with practical load, volume, and exercise adjustments so you can keep lifting consistently across the month.",
       ],
     ),
     relatedTools: [cycleToolLink],
     related: [
-      { href: "/cycle-based-strength-training", label: "Cycle-based strength training", description: "Use cycle context without rigid rules." },
+      { href: "/blog/cycle-phase-strength-programming", label: "Cycle-phase strength programming", description: "Use cycle context without rigid rules." },
       { href: "/strength-training-during-period", label: "Training during your period", description: "Flexible workout expectations." },
       ...womenRelated,
     ],

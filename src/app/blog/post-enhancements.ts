@@ -231,9 +231,6 @@ const postEnhancementsBySlug: Record<string, BlogPostEnhancement> = {
   "body-composition-measurement-methods-strength-training": {
     articleIntent: "metric-explainer",
   },
-  "bad-warm-up-before-lifting": {
-    articleIntent: "decision-guide",
-  },
   "breast-tenderness-before-period-strength-training": {
     articleIntent: "checklist",
   },

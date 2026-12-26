@@ -203,7 +203,7 @@ export default async function SeoLandingPage({ params }: { params: Params }) {
                   Workflow
                 </p>
                 <h2 className="font-display mt-4 text-4xl font-bold text-navy sm:text-5xl">
-                  How to use this kind of page before training
+                  How to apply this before your workout
                 </h2>
               </div>
               <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -231,10 +231,10 @@ export default async function SeoLandingPage({ params }: { params: Params }) {
             <div className="mx-auto max-w-5xl">
               <div className="max-w-3xl">
                 <p className="text-sm font-medium uppercase tracking-[0.3em] text-orange">
-                  Why this page is credible
+                  What keeps this practical
                 </p>
                 <h2 className="font-display mt-4 text-4xl font-bold text-navy sm:text-5xl">
-                  Signals that the guidance stays practical
+                  Built around real training decisions
                 </h2>
               </div>
               <div className="mt-10 grid gap-5 md:grid-cols-2">

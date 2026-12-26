@@ -14,7 +14,6 @@ const expectedSlugs = [
   "fitbod-alternative-for-women",
   "hevy-alternative-for-strength-training",
   "readiness-score-strength-training",
-  "cycle-based-strength-training",
   "injury-friendly-workout-planner",
   "strength-training-pr-tracker",
   "deload-week-planner",
@@ -91,7 +90,6 @@ const highIntentSlugs = [
   "fitbod-alternative-for-women",
   "hevy-alternative-for-strength-training",
   "readiness-score-strength-training",
-  "cycle-based-strength-training",
   "injury-friendly-workout-planner",
   "strength-training-pr-tracker",
   "deload-week-planner",
@@ -228,14 +226,13 @@ assert.match(route, /twitter:\s*{[\s\S]*title:\s*page\.title/, "SEO route Twitte
 assert.match(sitemap, /seoPages/, "Sitemap should include SEO registry pages");
 assert.match(sitemap, /trainingTools/, "Sitemap should include training tool routes");
 assert.match(sitemap, /workoutPlans/, "Sitemap should include workout plan detail routes");
-assert.match(sitemap, /authors/, "Sitemap should include author routes");
+assert.doesNotMatch(sitemap, /getAuthorUrl/, "Noindexed author pages should not be listed in sitemap");
 assert.match(sitemap, /`\$\{SITE_URL\}\/workout-plans\/\$\{plan\.slug\}`/, "Sitemap should include the workout plan detail route family");
 assert.match(sitemap, /`\$\{SITE_URL\}\/tools`/, "Sitemap should include the tools index route");
 assert.match(sitemap, /`\$\{SITE_URL\}\/methodology`/, "Sitemap should include the methodology route");
-assert.match(sitemap, /getAuthorUrl/, "Sitemap should build author entries from the shared author helper");
-for (const path of ["/science", "/roadmap", "/donate"]) {
-  assert.match(sitemap, new RegExp(`\\$\\{SITE_URL\\}${path}`), `Sitemap should include ${path}`);
-}
+assert.match(sitemap, /\$\{SITE_URL\}\/science/, "Sitemap should include /science");
+assert.doesNotMatch(sitemap, /\/roadmap/, "Low-SEO-value roadmap page should not be listed in sitemap");
+assert.doesNotMatch(sitemap, /\/donate/, "Low-SEO-value donate page should not be listed in sitemap");
 assert.doesNotMatch(sitemap, /\/privacy/, "Noindex privacy page should not be listed in sitemap");
 assert.doesNotMatch(sitemap, /\/terms/, "Noindex terms page should not be listed in sitemap");
 assert.match(sitemap, /url: `\$\{SITE_URL\}\/science`[\s\S]*?priority: 0\.75/, "Science sitemap priority should reflect the updated trust page");
@@ -298,6 +295,10 @@ assert.doesNotMatch(blogPostRoute, />Learn more</, "Blog post CTA links should u
 assert.match(proxy, /pathname\.toLowerCase\(\)/, "Proxy should redirect case variants to lowercase paths");
 assert.match(nextConfig, /Cache-Control/, "Static asset cache headers should be configured");
 assert.match(nextConfig, /stale-while-revalidate=604800/, "Static asset cache headers should allow stale revalidation");
+assert.match(nextConfig, /source:\s*"\/blog\/:slug\/opengraph-image"/, "Blog OG image endpoints should emit X-Robots-Tag noindex");
+assert.match(nextConfig, /X-Robots-Tag/, "Non-page assets should emit X-Robots-Tag noindex");
+assert.match(nextConfig, /source:\s*"\/cycle-based-strength-training"/, "Merged cycle SEO page should 301 redirect to /cycle-aware-training");
+assert.match(nextConfig, /source:\s*"\/blog\/bad-warm-up-before-lifting"/, "Merged warm-up blog post should 301 redirect");
 assert.match(nextConfig, /source:\s*"\/workout-plans\/\(\.\*\\\\\.pdf\)"/, "Workout plan PDF assets should keep the long cache header");
 assert.match(nextConfig, /source:\s*"\/workout-plans\/\(\.\*\\\\\.png\)"/, "Workout plan cover images should keep the long cache header");
 assert.doesNotMatch(nextConfig, /source:\s*"\/workout-plans\/:path\*"/, "Workout plan HTML routes should not share the broad asset cache rule");

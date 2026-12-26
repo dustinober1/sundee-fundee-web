@@ -23,16 +23,49 @@ const securityHeaders = [
   },
 ];
 
+const noindexHeader = {
+  key: "X-Robots-Tag",
+  value: "noindex",
+};
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
     root: process.cwd(),
+  },
+  async redirects() {
+    return [
+      {
+        source: "/donate/success",
+        destination: "/donate",
+        permanent: true,
+      },
+      {
+        source: "/donate/cancel",
+        destination: "/donate",
+        permanent: true,
+      },
+      {
+        source: "/cycle-based-strength-training",
+        destination: "/cycle-aware-training",
+        permanent: true,
+      },
+      {
+        source: "/blog/bad-warm-up-before-lifting",
+        destination: "/blog/warm-up-protocol-for-strength-training",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/blog/:slug/opengraph-image",
+        headers: [noindexHeader],
       },
       {
         source: "/app-screenshots/:path*",
@@ -44,7 +77,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/workout-plans/(.*\\.pdf)",
-        headers: [staticAssetCacheHeader],
+        headers: [staticAssetCacheHeader, noindexHeader],
       },
       {
         source: "/workout-plans/(.*\\.png)",

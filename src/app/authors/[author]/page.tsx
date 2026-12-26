@@ -36,6 +36,10 @@ export async function generateMetadata({
   return {
     title: `${author.name} | ${SITE_TITLE}`,
     description: author.description,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical: getAuthorUrl(author.slug),
     },

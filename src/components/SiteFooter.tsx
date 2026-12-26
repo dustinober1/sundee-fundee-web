@@ -24,9 +24,21 @@ const footerSections = [
       { href: "/strength-training-plan-for-women", label: "Strength Plans" },
       { href: "/tools/readiness-score-calculator", label: "Readiness Tool" },
       { href: "/tools/deload-week-planner", label: "Deload Tool" },
+      { href: "/tools/cycle-symptom-workout-modifier", label: "Cycle Symptom Tool" },
+      { href: "/tools/rpe-rir-chart", label: "RPE / RIR Chart" },
       { href: "/free-strength-training-app-for-women", label: "Free App" },
       { href: "/fitbod-alternative-for-women", label: "Fitbod Alternative" },
       { href: "/hevy-alternative-for-strength-training", label: "Hevy Alternative" },
+    ],
+  },
+  {
+    title: "Topics",
+    links: [
+      { href: "/blog/topic/recovery-readiness", label: "Recovery & Readiness" },
+      { href: "/blog/topic/training-around-pain", label: "Training Around Pain" },
+      { href: "/blog/topic/women-who-lift", label: "Women Who Lift" },
+      { href: "/blog/topic/wearables-health-data", label: "Wearables & Data" },
+      { href: "/blog/topic/programming-basics", label: "Programming Basics" },
     ],
   },
   {
@@ -58,7 +70,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3 md:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4 md:gap-x-8">
             {footerSections.map((section) => (
               <div key={section.title} className="space-y-2.5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy/65">

@@ -30,11 +30,14 @@ const articleIntentOptions = Object.entries(ARTICLE_INTENT_LABELS).map(([value, 
   value,
 }));
 
+const PAGE_SIZE = 24;
+
 export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
   const [search, setSearch] = useState("");
   const [topicSlug, setTopicSlug] = useState("all");
   const [articleIntent, setArticleIntent] = useState("all");
   const [sort, setSort] = useState<BlogSortOption>("recommended");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const results = filterBlogPosts(posts, {
     articleIntent,
@@ -42,6 +45,8 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
     sort,
     topicSlug,
   });
+  const visibleResults = results.slice(0, visibleCount);
+  const remainingCount = Math.max(0, results.length - visibleResults.length);
 
   return (
     <div className="space-y-10">
@@ -66,6 +71,7 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
               setTopicSlug("all");
               setArticleIntent("all");
               setSort("recommended");
+              setVisibleCount(PAGE_SIZE);
             }}
             className="text-sm font-medium text-orange underline-offset-4 hover:underline"
           >
@@ -86,6 +92,7 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
                   setTopicSlug(pathway.topicSlug ?? "all");
                   setArticleIntent(pathway.articleIntents?.[0] ?? "all");
                   setSort("recommended");
+                  setVisibleCount(PAGE_SIZE);
                 }}
                 className="rounded-2xl border border-border bg-cream p-5 text-left transition hover:border-navy/35"
               >
@@ -113,7 +120,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
             <input
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
               placeholder="Search titles, outcomes, or article angles"
               className="mt-3 w-full rounded-2xl border border-border bg-cream px-4 py-3 text-navy outline-none transition placeholder:text-muted focus:border-navy/45"
             />
@@ -125,7 +135,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
             </span>
             <select
               value={sort}
-              onChange={(event) => setSort(event.target.value as BlogSortOption)}
+              onChange={(event) => {
+                setSort(event.target.value as BlogSortOption);
+                setVisibleCount(PAGE_SIZE);
+              }}
               className="mt-3 w-full rounded-2xl border border-border bg-cream px-4 py-3 text-navy outline-none transition focus:border-navy/45"
             >
               {sortOptions.map((option) => (
@@ -144,7 +157,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setTopicSlug("all")}
+              onClick={() => {
+                setTopicSlug("all");
+                setVisibleCount(PAGE_SIZE);
+              }}
               className={`rounded-full px-4 py-2 text-sm transition ${
                 topicSlug === "all"
                   ? "bg-navy text-cream"
@@ -157,7 +173,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
               <button
                 key={topic.slug}
                 type="button"
-                onClick={() => setTopicSlug(topic.slug)}
+                onClick={() => {
+                  setTopicSlug(topic.slug);
+                  setVisibleCount(PAGE_SIZE);
+                }}
                 className={`rounded-full px-4 py-2 text-sm transition ${
                   topicSlug === topic.slug
                     ? "bg-navy text-cream"
@@ -177,7 +196,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setArticleIntent("all")}
+              onClick={() => {
+                setArticleIntent("all");
+                setVisibleCount(PAGE_SIZE);
+              }}
               className={`rounded-full px-4 py-2 text-sm transition ${
                 articleIntent === "all"
                   ? "bg-orange text-navy"
@@ -190,7 +212,10 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
               <button
                 key={option.value}
                 type="button"
-                onClick={() => setArticleIntent(option.value)}
+                onClick={() => {
+                  setArticleIntent(option.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
                 className={`rounded-full px-4 py-2 text-sm transition ${
                   articleIntent === option.value
                     ? "bg-orange text-navy"
@@ -221,7 +246,7 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {results.map((post) => (
+          {visibleResults.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
@@ -259,6 +284,22 @@ export function BlogLibrary({ posts, topicOptions }: BlogLibraryProps) {
             </Link>
           ))}
         </div>
+
+        {remainingCount > 0 ? (
+          <div className="mt-8 flex flex-col items-center gap-3 text-center">
+            <p className="text-sm text-muted">
+              Showing {visibleResults.length} of {results.length} articles. Use a topic hub above
+              or load more results below.
+            </p>
+            <button
+              type="button"
+              onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-navy px-6 text-sm font-medium text-navy transition hover:bg-navy hover:text-cream"
+            >
+              Show more articles ({remainingCount} remaining)
+            </button>
+          </div>
+        ) : null}
       </section>
     </div>
   );
