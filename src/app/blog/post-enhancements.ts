@@ -659,6 +659,9 @@ const postEnhancementsBySlug: Record<string, BlogPostEnhancement> = {
   "achilles-heel-pain-lifting-weights-modifications": {
     articleIntent: "checklist",
   },
+  "hamstring-strain-return-to-deadlifts-rdls": {
+    articleIntent: "timeline",
+  },
 };
 
 const promptByIntent: Record<BlogArticleIntent, string> = {
