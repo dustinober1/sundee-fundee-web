@@ -662,6 +662,9 @@ const postEnhancementsBySlug: Record<string, BlogPostEnhancement> = {
   "hamstring-strain-return-to-deadlifts-rdls": {
     articleIntent: "timeline",
   },
+  "wearable-sleep-stages-accuracy-lifters": {
+    articleIntent: "metric-explainer",
+  },
 };
 
 const promptByIntent: Record<BlogArticleIntent, string> = {
